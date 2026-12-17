@@ -34,6 +34,9 @@ jobs:
           cargo: 1.91
           components: rustfmt, clippy
 
+      - name: Install Rust 1.91 with clippy and rustfmt
+        run: rustup toolchain install 1.91 --profile minimal --component clippy --component rustfmt
+
       - name: Install JDK 11
         run: choco install openjdk11 -y
 
