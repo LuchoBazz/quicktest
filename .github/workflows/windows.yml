@@ -13,6 +13,10 @@ jobs:
   build_and_test:
     name: Windows Build and Run Test
     runs-on: windows-latest
+    env:
+      # quicktest builds Rust files in ~/.quicktest/rust (outside the repo, so
+      # rust-toolchain.toml does not apply); pin it to the repo toolchain.
+      RUSTUP_TOOLCHAIN: "1.91"
     steps:
       - name: Checkout
         uses: actions/checkout@v2
@@ -48,6 +52,12 @@ jobs:
         run: |
           gcc --version
           g++ --version
+
+      - name: Toolchain used for quicktest Rust sandbox
+        run: |
+          cd ~
+          rustc --version
+          cargo --version
 
       - name: Build
         run: cargo build
