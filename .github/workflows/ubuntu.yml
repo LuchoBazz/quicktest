@@ -30,8 +30,11 @@ jobs:
       - name: Updated list of packages
         run: sudo apt update
 
+      - name: Install gcc-12 and g++-12
+        run: sudo apt install -y gcc-12 g++-12
+
       - name: Install Java
-        run:  sudo apt install default-jdk
+        run:  sudo apt install -y default-jdk
       
       - name: Install Go
         uses: actions/setup-go@v2
