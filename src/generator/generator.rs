@@ -11,6 +11,7 @@ use std::time::Duration;
 
 use crate::cli::model::traits::AdapterCommand;
 use crate::constants::{GENERATOR_TIMEOUT, QTEST_INPUT_FILE};
+use crate::error::exit_error::ExitFailure;
 use crate::error::handle_error::{
     throw_compiler_error_msg, throw_memory_limit_exceeded_msg, throw_runtime_error_msg,
     throw_time_limit_exceeded_msg,
@@ -20,7 +21,6 @@ use crate::runner::types::{
     is_compiled_error, is_memory_limit_exceeded, is_runtime_error, is_time_limit_exceeded, Language,
 };
 use crate::views::style::show_time_limit_exceeded_generator;
-use exitfailure::ExitFailure;
 
 pub fn execute_generator(
     generator_file_lang: &dyn Language,

@@ -4,11 +4,11 @@
  *  License: MIT (See the LICENSE file in the repository root directory)
  */
 
-use exitfailure::ExitFailure;
-use failure::ResultExt;
+use crate::error::exit_error::ExitFailure;
+use anyhow::Context;
 
 pub fn throw_compiler_error_msg(file_name: &str, label: &str) -> Result<(), ExitFailure> {
-    let error = Err(failure::err_msg(format!(
+    let error = Err(anyhow::Error::msg(format!(
         "failed to compile the {} file / label {}",
         file_name, label
     )));
@@ -16,7 +16,7 @@ pub fn throw_compiler_error_msg(file_name: &str, label: &str) -> Result<(), Exit
 }
 
 pub fn throw_runtime_error_msg(file_name: &str, label: &str) -> Result<(), ExitFailure> {
-    let error = Err(failure::err_msg(format!(
+    let error = Err(anyhow::Error::msg(format!(
         "{} file exited by Runtime Error / label {}",
         file_name, label
     )));
@@ -24,7 +24,7 @@ pub fn throw_runtime_error_msg(file_name: &str, label: &str) -> Result<(), ExitF
 }
 
 pub fn throw_time_limit_exceeded_msg(file_name: &str, label: &str) -> Result<(), ExitFailure> {
-    let error = Err(failure::err_msg(format!(
+    let error = Err(anyhow::Error::msg(format!(
         "{} very slow / label {}",
         file_name, label
     )));
@@ -32,7 +32,7 @@ pub fn throw_time_limit_exceeded_msg(file_name: &str, label: &str) -> Result<(),
 }
 
 pub fn throw_memory_limit_exceeded_msg(file_name: &str, label: &str) -> Result<(), ExitFailure> {
-    let error = Err(failure::err_msg(format!(
+    let error = Err(anyhow::Error::msg(format!(
         "{} file give memory limit exceeded / label {}",
         file_name, label
     )));
@@ -40,7 +40,7 @@ pub fn throw_memory_limit_exceeded_msg(file_name: &str, label: &str) -> Result<(
 }
 
 pub fn throw_couldnt_create_folder_msg(file_name: &str) -> Result<(), ExitFailure> {
-    let error = Err(failure::err_msg(format!(
+    let error = Err(anyhow::Error::msg(format!(
         "Could not create folder {}",
         file_name
     )));
@@ -48,7 +48,7 @@ pub fn throw_couldnt_create_folder_msg(file_name: &str) -> Result<(), ExitFailur
 }
 
 pub fn throw_couldnt_open_file_msg(file_name: &str, label: &str) -> Result<(), ExitFailure> {
-    let error = Err(failure::err_msg(format!(
+    let error = Err(anyhow::Error::msg(format!(
         "Can't open the file {} / label {}",
         file_name, label
     )));
@@ -56,7 +56,7 @@ pub fn throw_couldnt_open_file_msg(file_name: &str, label: &str) -> Result<(), E
 }
 
 pub fn throw_couldnt_write_to_file_msg(file_name: &str) -> Result<(), ExitFailure> {
-    let error = Err(failure::err_msg(format!(
+    let error = Err(anyhow::Error::msg(format!(
         "Could not write to folder {}",
         file_name
     )));
@@ -64,7 +64,7 @@ pub fn throw_couldnt_write_to_file_msg(file_name: &str) -> Result<(), ExitFailur
 }
 
 pub fn throw_extension_not_supported_msg(file: &str, ext: &str) -> Result<(), ExitFailure> {
-    let error = Err(failure::err_msg(format!(
+    let error = Err(anyhow::Error::msg(format!(
         "extension '{}' of file '{}' is not supported",
         ext, file
     )));
@@ -72,7 +72,7 @@ pub fn throw_extension_not_supported_msg(file: &str, ext: &str) -> Result<(), Ex
 }
 
 pub fn throw_configuration_file_error_msg(file_config: &str) -> Result<(), ExitFailure> {
-    let error = Err(failure::err_msg(format!(
+    let error = Err(anyhow::Error::msg(format!(
         "Configuration file {} contains errors",
         file_config
     )));
@@ -80,7 +80,7 @@ pub fn throw_configuration_file_error_msg(file_config: &str) -> Result<(), ExitF
 }
 
 pub fn throw_program_not_installed_msg(program: &str) -> Result<(), ExitFailure> {
-    let error = Err(failure::err_msg(format!(
+    let error = Err(anyhow::Error::msg(format!(
         "Can't run program {} because you don't have an application installed",
         program
     )));
@@ -88,7 +88,7 @@ pub fn throw_program_not_installed_msg(program: &str) -> Result<(), ExitFailure>
 }
 
 pub fn throw_setup_label_is_not_correct_msg(label: &str) -> Result<(), ExitFailure> {
-    let error = Err(failure::err_msg(format!(
+    let error = Err(anyhow::Error::msg(format!(
         "Setup label '{}' is not correct",
         label
     )));
@@ -100,7 +100,7 @@ pub fn throw_break_found_msg(
     status: &str,
     test_number: u32,
 ) -> Result<(), ExitFailure> {
-    let error = Err(failure::err_msg(format!(
+    let error = Err(anyhow::Error::msg(format!(
         "Wrong answer {} on test {}",
         status_name, test_number
     )));
@@ -109,6 +109,6 @@ pub fn throw_break_found_msg(
 
 #[allow(dead_code)]
 pub fn throw_filename_cannot_be_empty() -> Result<(), ExitFailure> {
-    let error = Err(failure::err_msg("File Name cannot be empty"));
+    let error = Err(anyhow::Error::msg("File Name cannot be empty"));
     Ok(error.context("QTEST_FILE_NAME_CANNOT_BE_EMPTY")?)
 }

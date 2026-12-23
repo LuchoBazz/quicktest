@@ -1,6 +1,6 @@
 use std::{collections::VecDeque, path::PathBuf, process, time::Duration};
 
-use exitfailure::ExitFailure;
+use crate::error::exit_error::ExitFailure;
 
 use crate::{
     cli::model::{check_command::CheckCommand, traits::AdapterCommand},
@@ -253,7 +253,7 @@ impl CheckController {
         if self.command.get_break_bad() {
             // remove input, output and error files
             self.delete_temporary_files_cmd_checker().await.ok();
-            return Err(failure::err_msg("").into()); // TODO: Errors Refactor
+            return Err(anyhow::anyhow!("").into()); // TODO: Errors Refactor
         }
         Ok(())
     }
@@ -315,7 +315,7 @@ impl CheckController {
         if self.command.get_break_bad() {
             // remove input, output and error files
             self.delete_temporary_files_cmd_checker().await.ok();
-            return Err(failure::err_msg("").into()); // TODO: Errors Refactor
+            return Err(anyhow::anyhow!("").into()); // TODO: Errors Refactor
         }
         Ok(())
     }

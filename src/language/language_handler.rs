@@ -9,7 +9,7 @@ use std::{
     process::Stdio,
 };
 
-use exitfailure::ExitFailure;
+use crate::error::exit_error::ExitFailure;
 use std::process::Command;
 
 use crate::{

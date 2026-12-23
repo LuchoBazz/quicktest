@@ -4,7 +4,7 @@
 *  License: MIT (See the LICENSE file in the repository root directory)
 */
 
-use exitfailure::ExitFailure;
+use crate::error::exit_error::ExitFailure;
 
 use crate::{
     cli::model::example_command::ExampleCommand,

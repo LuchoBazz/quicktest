@@ -4,12 +4,12 @@
  *  License: MIT (See the LICENSE file in the repository root directory)
  */
 
+use crate::error::exit_error::ExitFailure;
 use crate::{
     config::load_config::read_language_configuration,
     error::handle_error::{throw_configuration_file_error_msg, throw_extension_not_supported_msg},
     language::json::language_scheme::{LanguageScheme, Languages},
 };
-use exitfailure::ExitFailure;
 
 pub fn map_extension(
     file_label: &str,

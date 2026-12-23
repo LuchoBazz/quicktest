@@ -1,6 +1,6 @@
 use std::{collections::VecDeque, path::PathBuf, time::Duration};
 
-use exitfailure::ExitFailure;
+use crate::error::exit_error::ExitFailure;
 
 use crate::{
     cli::model::{output_command::OutputCommand, traits::AdapterCommand},
@@ -133,7 +133,7 @@ impl OutputController {
         if self.command.get_break_bad() {
             // remove input, output and error files
             self.delete_temporary_files_cmp_output().await.ok();
-            return Err(failure::err_msg("").into()); // TODO: Errors Refactor
+            return Err(anyhow::anyhow!("").into()); // TODO: Errors Refactor
         }
         Ok(())
     }
@@ -177,7 +177,7 @@ impl OutputController {
         if self.command.get_break_bad() {
             // remove input, output and error files
             self.delete_temporary_files_cmp_output().await.ok();
-            return Err(failure::err_msg("").into()); // TODO: Errors Refactor
+            return Err(anyhow::anyhow!("").into()); // TODO: Errors Refactor
         }
         Ok(())
     }
@@ -192,7 +192,7 @@ impl OutputController {
         if self.command.get_break_bad() {
             // remove input, output and error files
             self.delete_temporary_files_cmp_output().await.ok();
-            return Err(failure::err_msg("").into()); // TODO: Errors Refactor
+            return Err(anyhow::anyhow!("").into()); // TODO: Errors Refactor
         }
         Ok(())
     }

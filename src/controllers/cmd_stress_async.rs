@@ -1,6 +1,6 @@
 use std::{collections::VecDeque, path::PathBuf, process, time::Duration};
 
-use exitfailure::ExitFailure;
+use crate::error::exit_error::ExitFailure;
 
 use crate::{
     cli::model::{stress_command::StressCommand, traits::AdapterCommand},
@@ -207,7 +207,7 @@ impl StressController {
         if self.command.get_break_bad() {
             // remove input, output and error files
             self.delete_temporary_files_cmd_stress().await.ok();
-            return Err(failure::err_msg("").into()); // TODO: Errors Refactor
+            return Err(anyhow::anyhow!("").into()); // TODO: Errors Refactor
         }
         Ok(())
     }
@@ -269,7 +269,7 @@ impl StressController {
         if self.command.get_break_bad() {
             // remove input, output and error files
             self.delete_temporary_files_cmd_stress().await.ok();
-            return Err(failure::err_msg("").into()); // TODO: Errors Refactor
+            return Err(anyhow::anyhow!("").into()); // TODO: Errors Refactor
         }
         Ok(())
     }
