@@ -34,7 +34,6 @@ serde_yaml = "0.9"
 separator = "0.4.1"
 structopt = "0.3"
 yaml-rust = "0.4"
-async-std = "1.13.2"
 futures = "0.3.34"
 tokio = { version = "1.55.0", features = ["full"] }
 
