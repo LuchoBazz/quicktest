@@ -1,6 +1,6 @@
 use std::{collections::VecDeque, path::PathBuf, process, time::Duration};
 
-use exitfailure::ExitFailure;
+use crate::error::exit_error::ExitFailure;
 
 use crate::{
     cli::model::{cmp_command::CmpCommand, traits::AdapterCommand},
@@ -269,7 +269,7 @@ impl CmpController {
         if self.command.get_break_bad() {
             // remove input, output and error files
             self.delete_temporary_files_cmd_cmp().await.ok();
-            return Err(failure::err_msg("").into()); // TODO: Errors Refactor
+            return Err(anyhow::anyhow!("").into()); // TODO: Errors Refactor
         }
         Ok(())
     }
@@ -326,7 +326,7 @@ impl CmpController {
         if self.command.get_break_bad() {
             // remove input, output and error files
             self.delete_temporary_files_cmd_cmp().await.ok();
-            return Err(failure::err_msg("").into()); // TODO: Errors Refactor
+            return Err(anyhow::anyhow!("").into()); // TODO: Errors Refactor
         }
         Ok(())
     }

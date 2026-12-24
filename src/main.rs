@@ -22,7 +22,7 @@ pub mod runner;
 
 pub mod views;
 
-use exitfailure::ExitFailure;
+use crate::error::exit_error::ExitFailure;
 use structopt::StructOpt;
 
 #[tokio::main]

@@ -10,7 +10,7 @@ use std::process;
 use std::time::Duration;
 
 // dependencies
-use exitfailure::ExitFailure;
+use crate::error::exit_error::ExitFailure;
 
 use crate::cli::model::cmp_command::CmpCommand;
 use crate::cli::model::traits::AdapterCommand;

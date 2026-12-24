@@ -1,4 +1,4 @@
-use exitfailure::ExitFailure;
+use crate::error::exit_error::ExitFailure;
 
 use crate::{
     cli::model::setup_command::SetupCommand,

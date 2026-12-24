@@ -4,4 +4,5 @@
  *  License: MIT (See the LICENSE file in the repository root directory)
  */
 
+pub mod exit_error;
 pub mod handle_error;

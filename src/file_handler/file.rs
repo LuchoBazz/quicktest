@@ -11,7 +11,7 @@ use std::{
     path::{Path, PathBuf},
 };
 
-use exitfailure::ExitFailure;
+use crate::error::exit_error::ExitFailure;
 use glob::glob;
 
 use crate::{
